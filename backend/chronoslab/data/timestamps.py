@@ -102,7 +102,10 @@ class TimestampDetector:
 
         if len(ordered) >= 3:
             try:
-                frequency = pd.infer_freq(ordered)
+                with pd.option_context("future.infer_freq_returns_offset", True):
+                    inferred = pd.infer_freq(ordered)
+
+                frequency = getattr(inferred, "freqstr", inferred)
             except ValueError:
                 frequency = None
 
