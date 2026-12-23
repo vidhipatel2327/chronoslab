@@ -43,9 +43,15 @@ export function NumericField({
 export function ModelConfiguration({
   selection,
   onChange,
+  allowedFamilies = [
+    'statistical',
+    'machine_learning',
+    'deep_learning',
+  ],
 }: {
   selection: ModelSelection
   onChange: (selection: ModelSelection) => void
+  allowedFamilies?: ModelFamily[]
 }) {
   const family = selection.family
   const parameters = selection.parameters
@@ -120,9 +126,15 @@ export function ModelConfiguration({
               })
             }}
           >
-            <option value="statistical">Statistical</option>
-            <option value="machine_learning">Machine learning</option>
-            <option value="deep_learning">Deep learning</option>
+            {allowedFamilies.includes('statistical') && (
+              <option value="statistical">Statistical</option>
+            )}
+            {allowedFamilies.includes('machine_learning') && (
+              <option value="machine_learning">Machine learning</option>
+            )}
+            {allowedFamilies.includes('deep_learning') && (
+              <option value="deep_learning">Deep learning</option>
+            )}
           </select>
         </label>
 

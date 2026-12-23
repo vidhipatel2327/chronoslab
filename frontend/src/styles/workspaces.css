@@ -821,3 +821,106 @@ input[type="text"] {
 .validation-track:hover {
   border-color: #38bdf8;
 }
+
+/* Explainable AI */
+
+.explainability-results {
+  min-width: 0;
+}
+
+.explainability-results > .panel {
+  margin-bottom: 20px;
+}
+
+.explainability-results .panel h3 {
+  margin: 25px 0 15px;
+  font-size: 14px;
+}
+
+.explainability-results .data-table td {
+  overflow-wrap: anywhere;
+}
+
+.explainability-results .table-scroll {
+  max-height: 420px;
+  overflow: auto;
+  margin-bottom: 16px;
+}
+
+.explanation-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.explanation-metric {
+  padding: 16px;
+  border: 1px solid #223044;
+  border-radius: 8px;
+  background: #0d1420;
+}
+
+.explanation-metric span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.explanation-metric strong {
+  display: block;
+  margin-top: 9px;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.explanation-metric:nth-child(3) strong {
+  color: #38bdf8;
+}
+
+.explanation-metric:nth-child(4) strong {
+  color: #fb7185;
+}
+
+@media (max-width: 600px) {
+  .explanation-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+.explainability-results .metric-value {
+  font-size: 26px;
+  overflow-wrap: anywhere;
+}
+
+.explainability-results .selected-dataset-header > svg {
+  color: #a78bfa;
+}
+
+.explainability-results .analysis-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.explainability-results .analysis-notice svg {
+  flex-shrink: 0;
+  color: #38bdf8;
+}
+
+.explainability-results .detail-grid dd {
+  overflow-wrap: anywhere;
+}
+
+.explainability-results .field {
+  margin-bottom: 16px;
+}
+
+.explainability-results .data-table th {
+  white-space: nowrap;
+}
+
+.forecast-configuration .analysis-notice {
+  margin: 15px 0;
+}
