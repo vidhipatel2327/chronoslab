@@ -39,7 +39,10 @@ class TimeSeriesDiagnostics:
             if values.index.has_duplicates:
                 raise DataValidationError("Time-series timestamps must be unique.")
 
-            if pd.infer_freq(values.index) is None:
+            with pd.option_context("future.infer_freq_returns_offset", True):
+                frequency = pd.infer_freq(values.index)
+
+            if frequency is None:
                 raise DataValidationError("Time-series intervals must be regular.")
 
         return values.astype(float)
@@ -55,6 +58,7 @@ class TimeSeriesDiagnostics:
         result = adfuller(
             values.to_numpy(),
             autolag="AIC",
+            result_object=False,
         )
 
         statistic, p_value, lags, observations, critical, _ = result
