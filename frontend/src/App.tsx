@@ -6,7 +6,10 @@ import { Sidebar } from './components/layout/Sidebar'
 import { Header } from './components/layout/Header'
 import { Dashboard } from './features/dashboard/Dashboard'
 
+import { DataExplorer } from './features/datasets/DataExplorer'
+
 import './App.css'
+import './styles/workspaces.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -52,7 +55,7 @@ export default function App() {
 
             <Routes>
               <Route path="/" element={<Dashboard />} />
-              <Route path="/datasets" element={<PendingWorkspace title="Data Explorer" />} />
+              <Route path="/datasets" element={<DataExplorer />} />
               <Route path="/forecasting" element={<PendingWorkspace title="Forecast Studio" />} />
               <Route path="/anomalies" element={<PendingWorkspace title="Anomaly Intelligence" />} />
               <Route path="/backtesting" element={<PendingWorkspace title="Backtesting Lab" />} />
