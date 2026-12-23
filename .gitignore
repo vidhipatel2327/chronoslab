@@ -1,0 +1,73 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache and build files
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Testing and code quality
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage/
+
+# JavaScript and frontend
+node_modules/
+frontend/dist/
+.vite/
+*.tsbuildinfo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated datasets and artifacts
+data/raw/*
+data/processed/*
+data/uploads/*
+artifacts/*
+models/*
+reports/*
+logs/*
+
+# Preserve directory placeholders
+!.gitkeep
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Machine learning artifacts
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.onnx
+*.ckpt
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# IDE configuration
+.idea/
+.vscode/
+
+# Temporary files
+*.tmp
+*.log
