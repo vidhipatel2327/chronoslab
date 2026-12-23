@@ -16,13 +16,16 @@ from chronoslab.api.config import (
     API_PREFIX,
 )
 from chronoslab.api.routes import (
+    analytics,
     datasets,
+    jobs,
     samples,
     system,
 )
 from chronoslab.core.config import get_settings
 from chronoslab.core.exceptions import ChronosLabError
 from chronoslab.database.session import Database
+from chronoslab.services.jobs import JobManager
 
 logger = logging.getLogger(__name__)
 
@@ -35,11 +38,13 @@ async def lifespan(app: FastAPI):
     database.initialize()
 
     app.state.database = database
+    app.state.jobs = JobManager()
 
     try:
         yield
 
     finally:
+        app.state.jobs.close()
         database.close()
 
 
@@ -124,6 +129,16 @@ def create_app() -> FastAPI:
 
     app.include_router(
         samples.router,
+        prefix=API_PREFIX,
+    )
+
+    app.include_router(
+        analytics.router,
+        prefix=API_PREFIX,
+    )
+
+    app.include_router(
+        jobs.router,
         prefix=API_PREFIX,
     )
 
