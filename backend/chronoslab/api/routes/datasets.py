@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import Annotated
 
 from fastapi import (
     APIRouter,
@@ -27,7 +28,7 @@ router = APIRouter(
 
 @router.post("/upload", status_code=201)
 async def upload_dataset(
-    file: UploadFile = File(...),
+    file: Annotated[UploadFile, File()],
 ):
     """Upload and validate a supported dataset."""
 
