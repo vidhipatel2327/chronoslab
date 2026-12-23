@@ -51,6 +51,28 @@ class DatasetStore:
         if extension not in self.settings.supported_formats:
             raise DataValidationError("Unsupported dataset format.")
 
+        fingerprint = file_sha256(source)
+
+        for existing in self.list_datasets():
+            if existing.get("sha256") != fingerprint:
+                continue
+
+            if existing.get("format") != extension:
+                continue
+
+            artifact = (
+                self.directory / existing["filename"]
+            ).resolve()
+
+            if artifact.parent != self.directory:
+                continue
+
+            if not artifact.is_file():
+                continue
+
+            if file_sha256(artifact) == fingerprint:
+                return existing
+
         dataframe = self.loader.load(source)
 
         identifier = str(uuid4())

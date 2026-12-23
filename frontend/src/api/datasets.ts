@@ -89,6 +89,14 @@ export const datasetsApi = {
     return response.data
   },
 
+  async importSample(id: string): Promise<Dataset> {
+    const response = await api.post<Dataset>(
+      `/samples/${encodeURIComponent(id)}/import`,
+    )
+
+    return response.data
+  },
+
   async importEnergy(): Promise<Dataset> {
     const response = await api.post<Dataset>(
       '/samples/energy/import',

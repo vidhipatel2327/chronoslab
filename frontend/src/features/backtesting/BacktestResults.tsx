@@ -1,3 +1,4 @@
+import { ReportActions } from '../reporting/ReportActions'
 import { useState } from 'react'
 
 import {
@@ -262,6 +263,39 @@ export function BacktestResults({
 
   return (
     <div className="backtest-results">
+      <ReportActions
+        result={result}
+        report={{
+          title: 'Historical Model Comparison',
+          subtitle: 'Chronological forecasting validation',
+          sections: [
+            {
+              title: 'Executive summary',
+              paragraphs: [
+                best
+                  ? `${best.model} achieved the best reported ranking with pooled RMSE ${formatMetric(best.rmse)}.`
+                  : 'No ranked model is available.',
+                'Historical rankings do not guarantee future performance.',
+              ],
+            },
+            {
+              title: 'Execution summary',
+              metrics: [
+                { label: 'Successful models', value: result.successful_models },
+                { label: 'Failed models', value: Object.keys(result.failed_models).length },
+              ],
+            },
+            {
+              title: 'Model leaderboard',
+              metrics: result.leaderboard.map((model) => ({
+                label: model.model,
+                value: `RMSE: ${formatMetric(model.rmse)} | Folds: ${model.folds}`,
+              })),
+            },
+          ],
+        }}
+      />
+
       <article className="panel batch2-note">
         <div className="eyebrow">RESULT INTERPRETATION</div>
         <h2>Understand your results</h2>

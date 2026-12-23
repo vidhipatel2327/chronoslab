@@ -1,0 +1,134 @@
+/* Demonstration dataset catalog and analytical reporting */
+
+.sample-catalog {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.sample-catalog h3 {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.sample-catalog > p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.sample-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.sample-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sample-card-heading strong {
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.sample-card-heading small {
+  color: var(--accent);
+  font-size: 9px;
+  letter-spacing: 0.8px;
+}
+
+.sample-card p {
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.sample-card button {
+  width: 100%;
+  min-height: 36px;
+}
+
+.report-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.report-actions h2 {
+  font-size: 18px;
+}
+
+.report-actions p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 7px;
+}
+
+.report-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.report-action-buttons button {
+  min-height: 40px;
+}
+
+@media (max-width: 600px) {
+  .report-action-buttons {
+    flex-direction: column;
+  }
+
+  .report-action-buttons button {
+    width: 100%;
+  }
+}
+
+/* Compact demonstration library */
+
+.dataset-library .sample-catalog {
+  margin-top: 24px;
+  margin-bottom: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.sample-catalog-toggle {
+  cursor: pointer;
+  padding: 12px;
+  background: var(--surface-hover);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sample-catalog-toggle small {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.sample-catalog[open] > p,
+.sample-catalog[open] > article {
+  margin-top: 12px;
+}
+
+.sample-catalog-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

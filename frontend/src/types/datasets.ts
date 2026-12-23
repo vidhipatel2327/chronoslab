@@ -22,6 +22,7 @@ export interface DatasetPreview {
 
 export interface SampleDataset {
   id: string
+  filename: string
   name: string
   description: string
   available: boolean

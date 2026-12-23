@@ -9,6 +9,7 @@ import {
 
 import {
   useDatasets,
+  useSamples,
   useImportSample,
   useDeleteDataset,
 } from '../../hooks/useDatasets'
@@ -20,6 +21,7 @@ export function DatasetLibrary() {
   const [error, setError] = useState('')
 
   const datasets = useDatasets()
+  const samples = useSamples()
   const importSample = useImportSample()
   const remove = useDeleteDataset()
 
@@ -30,20 +32,11 @@ export function DatasetLibrary() {
     importSample.isPending ||
     remove.isPending
 
-  async function loadSample() {
+  async function loadSample(id: string) {
     setError('')
 
-    const existing = datasets.data?.find(
-      (item) => item.name === 'energy_consumption.csv',
-    )
-
-    if (existing) {
-      selectDataset(existing.id)
-      return
-    }
-
     try {
-      const dataset = await importSample.mutateAsync()
+      const dataset = await importSample.mutateAsync(id)
       selectDataset(dataset.id)
     } catch (error) {
       setError(getErrorMessage(error))
@@ -81,16 +74,7 @@ export function DatasetLibrary() {
         <Database size={20} />
       </div>
 
-      <button
-        className="secondary-button sample-button"
-        disabled={busy}
-        onClick={() => void loadSample()}
-      >
-        <Download size={16} />
-        {importSample.isPending
-          ? 'Importing sample…'
-          : 'Load energy demonstration'}
-      </button>
+
 
       {error && (
         <div className="error-banner" role="alert">
@@ -160,6 +144,54 @@ export function DatasetLibrary() {
           </p>
         )}
       </div>
+
+      <details className="sample-catalog">
+        <summary className="sample-catalog-toggle">
+          <span>Demonstration datasets</span>
+          <small>{samples.data?.length ?? 0} available samples</small>
+        </summary>
+
+        <p>
+          Explore analytical tools using reproducible synthetic data.
+        </p>
+
+        {samples.isPending && (
+          <p role="status">Loading demonstration datasets...</p>
+        )}
+
+        {samples.isError && (
+          <div className="error-banner" role="alert">
+            {getErrorMessage(samples.error)}
+          </div>
+        )}
+
+        {samples.data?.map((sample) => (
+          <article className="sample-card" key={sample.id}>
+            <div className="sample-card-heading">
+              <strong>{sample.name}</strong>
+              <small>SYNTHETIC</small>
+            </div>
+
+            <p>{sample.description}</p>
+
+            <button
+              type="button"
+              className="secondary-button"
+              disabled={busy || !sample.available}
+              onClick={() => void loadSample(sample.id)}
+            >
+              <Download size={15} />
+
+              {!sample.available
+                ? 'Unavailable'
+                : importSample.isPending &&
+                    importSample.variables === sample.id
+                  ? 'Importing...'
+                  : 'Import dataset'}
+            </button>
+          </article>
+        ))}
+      </details>
     </article>
   )
 }

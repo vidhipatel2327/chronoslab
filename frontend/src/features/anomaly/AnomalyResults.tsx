@@ -1,3 +1,4 @@
+import { ReportActions } from '../reporting/ReportActions'
 import { useState } from 'react'
 
 import {
@@ -231,6 +232,46 @@ export function AnomalyResults({
 
   return (
     <div className="anomaly-results">
+      <ReportActions
+        result={result}
+        report={{
+          title: 'Anomaly Detection Analysis',
+          subtitle: anomalyLabel(detection.method),
+          sections: [
+            {
+              title: 'Executive summary',
+              paragraphs: [
+                `The selected method flagged ${detection.anomaly_count} of ${detection.evaluated_observations} evaluated observations.`,
+                'Detected anomalies are candidates for investigation, not confirmed faults.',
+              ],
+            },
+            {
+              title: 'Detection metrics',
+              metrics: [
+                { label: 'Algorithm', value: detection.method },
+                { label: 'Total observations', value: detection.observations },
+                { label: 'Evaluated observations', value: detection.evaluated_observations },
+                { label: 'Detected anomalies', value: detection.anomaly_count },
+                { label: 'Detection rate (%)', value: detection.anomaly_percentage },
+                { label: 'Imputed observations', value: result.imputed_observations },
+                { label: 'Analysis mode', value: detection.metadata.analysis_mode },
+                { label: 'Execution time (seconds)', value: detection.execution_seconds },
+              ],
+            },
+            {
+              title: 'Severity distribution',
+              metrics: severityCounts.map(([label, value]) => ({
+                label,
+                value,
+              })),
+              paragraphs: [
+                'Normalized detection scores are not anomaly probabilities.',
+              ],
+            },
+          ],
+        }}
+      />
+
       <article className="panel batch2-note">
         <div className="eyebrow">RESULT INTERPRETATION</div>
         <h2>Understand your results</h2>

@@ -3,6 +3,7 @@
 from fastapi import APIRouter, HTTPException
 
 from chronoslab.core.config import get_settings
+from chronoslab.data.samples import SAMPLE_CATALOG
 from chronoslab.services.dataset_store import DatasetStore
 
 router = APIRouter(
@@ -15,28 +16,35 @@ router = APIRouter(
 def list_samples():
     """List available demonstration datasets."""
 
-    path = get_settings().data_dir / "samples" / "energy_consumption.csv"
+    directory = get_settings().data_dir / "samples"
 
     return [
         {
-            "id": "energy",
-            "name": "Energy Consumption",
-            "description": (
-                "Three years of synthetic hourly energy "
-                "consumption with seasonal patterns, "
-                "missing values, and injected anomalies."
-            ),
-            "available": path.is_file(),
+            "id": sample_id,
+            "name": metadata["name"],
+            "filename": metadata["filename"],
+            "description": metadata["description"],
+            "available": (directory / metadata["filename"]).is_file(),
             "synthetic": True,
         }
+        for sample_id, metadata in SAMPLE_CATALOG.items()
     ]
 
 
-@router.post("/energy/import", status_code=201)
-def import_energy_sample():
-    """Register the built-in energy dataset."""
+@router.post("/{sample_id}/import", status_code=201)
+def import_sample(sample_id: str):
+    """Register a built-in synthetic demonstration dataset."""
 
-    path = get_settings().data_dir / "samples" / "energy_consumption.csv"
+    metadata = SAMPLE_CATALOG.get(sample_id)
+
+    if metadata is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Unknown demonstration dataset.",
+        )
+
+    filename = metadata["filename"]
+    path = get_settings().data_dir / "samples" / filename
 
     if not path.is_file():
         raise HTTPException(
@@ -44,7 +52,4 @@ def import_energy_sample():
             detail="Sample dataset is unavailable.",
         )
 
-    return DatasetStore().register(
-        path,
-        "energy_consumption.csv",
-    )
+    return DatasetStore().register(path, filename)

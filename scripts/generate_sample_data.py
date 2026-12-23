@@ -106,5 +106,22 @@ def main() -> None:
     print(f"Missing values: {dataframe['energy_kwh'].isna().sum()}")
 
 
+def generate_additional_samples() -> None:
+    """Generate the expanded demonstration library."""
+
+    from chronoslab.data.samples import GENERATORS, SAMPLE_CATALOG
+
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+
+    for sample_id, generator in GENERATORS.items():
+        dataframe = generator()
+        path = OUTPUT / SAMPLE_CATALOG[sample_id]["filename"]
+
+        dataframe.to_csv(path, index=False)
+
+        print(f"Generated {path.name}: {len(dataframe):,} rows")
+
+
 if __name__ == "__main__":
     main()
+    generate_additional_samples()

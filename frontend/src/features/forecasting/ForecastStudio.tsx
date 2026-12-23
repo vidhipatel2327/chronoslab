@@ -1,3 +1,4 @@
+import type { ForecastReportContext } from '../../types/reporting'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useResultScroll } from '../../hooks/useResultScroll'
@@ -62,6 +63,9 @@ export function ForecastStudio() {
   const [evaluate, setEvaluate] = useState(true)
   const [registerModel, setRegisterModel] = useState(false)
   const [name, setName] = useState('Forecast experiment')
+
+  const [reportContext, setReportContext] =
+    useState<ForecastReportContext | null>(null)
 
   const [jobId, setJobId] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
@@ -172,10 +176,23 @@ export function ForecastStudio() {
       register_model: evaluate && registerModel,
     }
 
+    const submittedContext: ForecastReportContext | null =
+      selectedDataset
+        ? {
+            datasetName: selectedDataset.name,
+            datasetFilename: selectedDataset.filename,
+            datasetHash: selectedDataset.sha256,
+            datasetRows: selectedDataset.rows,
+            submittedAt: new Date().toISOString(),
+            request: structuredClone(payload),
+          }
+        : null
+
     setSubmitting(true)
 
     try {
       const submitted = await forecastingApi.submit(payload)
+      setReportContext(submittedContext)
       setJobId(submitted.id)
     } catch (error) {
       setError(getErrorMessage(error))
@@ -519,7 +536,10 @@ export function ForecastStudio() {
 
           {job.data?.status === 'completed' &&
             job.data.result && (
-              <ForecastResults result={job.data.result} />
+              <ForecastResults
+                 result={job.data.result}
+                 reportContext={reportContext}
+               />
             )}
 
           {!jobId && (

@@ -80,7 +80,7 @@ export function useImportSample() {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: datasetsApi.importEnergy,
+    mutationFn: (id: string = 'energy') => datasetsApi.importSample(id),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
         queryKey: ['datasets'],
@@ -107,5 +107,14 @@ export function useDeleteDataset() {
         queryKey: ['overview'],
       })
     },
+  })
+}
+
+
+export function useSamples() {
+  return useQuery({
+    queryKey: ['samples'],
+    queryFn: datasetsApi.samples,
+    staleTime: 60000,
   })
 }

@@ -31,6 +31,7 @@ import './styles/help.css'
 import './App.css'
 import './styles/workspaces.css'
 import './styles/reliability.css'
+import './styles/reporting.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {

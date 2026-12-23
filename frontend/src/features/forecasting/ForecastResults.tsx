@@ -1,3 +1,6 @@
+import { reportDate } from '../../utils/reporting'
+import type { ForecastReportContext } from '../../types/reporting'
+import { ReportActions } from '../reporting/ReportActions'
 import {
   ChartLine,
   Download,
@@ -23,8 +26,10 @@ function format(value: number | null | undefined) {
 
 export function ForecastResults({
   result,
+  reportContext,
 }: {
   result: ForecastResponse
+  reportContext?: ForecastReportContext | null
 }) {
   const forecast = result.forecast
   const metrics = result.experiment?.metrics
@@ -186,6 +191,123 @@ export function ForecastResults({
 
   return (
     <div className="forecast-results">
+      <ReportActions
+        result={result}
+        report={{
+          title: 'Forecast Analysis',
+          subtitle: [
+            reportContext?.datasetName,
+            forecast.model_name === 'ridge'
+              ? 'Ridge Regression'
+              : modelLabel(forecast.model_name),
+          ].filter(Boolean).join(' · '),
+          chart: {
+            timestamps,
+            predictions,
+            actual: result.actual
+              ? timestamps.map(
+                  (timestamp) => actualByTime.get(timestamp) ?? null,
+                )
+              : undefined,
+          },
+          sections: [
+            {
+              title: 'Executive summary',
+              paragraphs: [
+                result.mode === 'holdout'
+                  ? 'Historical holdout evaluation against known observations.'
+                  : 'Future forecast from the historical dataset endpoint.',
+                'Historical accuracy does not guarantee future performance.',
+              ],
+            },
+            {
+              title: 'Model and execution',
+              metrics: [
+                {
+                  label: 'Model',
+                  value: forecast.model_name === 'ridge'
+                    ? 'Ridge Regression'
+                    : modelLabel(forecast.model_name),
+                },
+                {
+                  label: 'Analysis mode',
+                  value: result.mode === 'holdout'
+                    ? 'Historical holdout evaluation'
+                    : 'Future forecasting',
+                },
+                { label: 'Forecast horizon', value: forecast.horizon },
+                { label: 'Training observations', value: forecast.training_observations },
+                { label: 'Training duration (seconds)', value: forecast.training_seconds },
+                { label: 'Interval method', value: forecast.interval_method },
+                { label: 'First forecast timestamp', value: reportDate(timestamps[0]) },
+                { label: 'Last forecast timestamp', value: reportDate(timestamps.at(-1)) },
+              ],
+            },
+            {
+              title: 'Evaluation metrics',
+              metrics: Object.entries(metrics ?? {}).map(
+                ([label, value]) => ({
+                  label: label.toUpperCase(),
+                  value: format(value),
+                }),
+              ),
+              paragraphs: [
+                metrics
+                  ? 'These metrics describe the historical evaluation window.'
+                  : 'No historical evaluation metrics are available.',
+              ],
+            },
+            {
+              title: 'Dataset provenance',
+              paragraphs: reportContext
+                ? [
+                    'Dataset information and settings captured when the experiment was submitted.',
+                  ]
+                : [
+                    'Submitted dataset information is unavailable.',
+                  ],
+              metrics: reportContext
+                ? [
+                    { label: 'Dataset', value: reportContext.datasetName },
+                    { label: 'Stored artifact filename', value: reportContext.datasetFilename },
+                    { label: 'Dataset ID', value: reportContext.request.dataset_id },
+                    { label: 'Stored file SHA-256', value: reportContext.datasetHash },
+                    { label: 'Dataset rows', value: reportContext.datasetRows },
+                    { label: 'Timestamp column', value: reportContext.request.timestamp_column },
+                    { label: 'Target variable', value: reportContext.request.target_column },
+                    { label: 'Requested frequency', value: reportContext.request.frequency ?? 'Automatic inference' },
+                    { label: 'Submitted at', value: reportDate(reportContext.submittedAt) },
+                  ]
+                : [],
+            },
+            {
+              title: 'Submitted configuration',
+              metrics: reportContext
+                ? [
+                    { label: 'Experiment name', value: reportContext.request.experiment_name },
+                    { label: 'Model family', value: reportContext.request.model.family },
+                    { label: 'Requested history limit', value: reportContext.request.history_limit },
+                    { label: 'Seasonal period', value: reportContext.request.forecast.seasonal_period },
+                    { label: 'Confidence level', value: reportContext.request.forecast.confidence_level },
+                    { label: 'Model parameters', value: JSON.stringify(reportContext.request.model.parameters) },
+                    { label: 'Registered model version', value: result.registered_model?.version ?? 'Not registered' },
+                  ]
+                : [],
+            },
+            {
+              title: 'Forecast diagnostics',
+              metrics: [
+                { label: 'Displayed historical mean', value: format(mean) },
+                { label: 'Forecast mean', value: format(forecastMean) },
+                { label: 'Negative predictions', value: negative },
+                { label: 'Non-finite predictions', value: invalid },
+                { label: 'Outside displayed historical range', value: outsideRange },
+              ],
+            },
+          ],
+        }}
+      />
+
       <article className="panel batch2-note">
         <div className="eyebrow">RESULT INTERPRETATION</div>
         <h2>Understand your results</h2>
