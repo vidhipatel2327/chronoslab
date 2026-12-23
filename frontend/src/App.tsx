@@ -8,6 +8,10 @@ import { Dashboard } from './features/dashboard/Dashboard'
 
 import { DataExplorer } from './features/datasets/DataExplorer'
 
+import { ForecastStudio } from './features/forecasting/ForecastStudio'
+
+import { AnomalyIntelligence } from './features/anomaly/AnomalyIntelligence'
+
 import './App.css'
 import './styles/workspaces.css'
 
@@ -56,8 +60,8 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/datasets" element={<DataExplorer />} />
-              <Route path="/forecasting" element={<PendingWorkspace title="Forecast Studio" />} />
-              <Route path="/anomalies" element={<PendingWorkspace title="Anomaly Intelligence" />} />
+              <Route path="/forecasting" element={<ForecastStudio />} />
+              <Route path="/anomalies" element={<AnomalyIntelligence />} />
               <Route path="/backtesting" element={<PendingWorkspace title="Backtesting Lab" />} />
               <Route path="/explainability" element={<PendingWorkspace title="Explainable AI" />} />
               <Route path="/scenarios" element={<PendingWorkspace title="Scenario Simulator" />} />

@@ -405,3 +405,237 @@ input[type="text"] {
     flex: 0 0 auto;
   }
 }
+
+/* Forecast Studio */
+
+.forecast-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.forecast-configuration {
+  padding: 20px;
+}
+
+.forecast-output {
+  min-width: 0;
+}
+
+.forecast-output > .panel,
+.forecast-results > .panel {
+  margin-bottom: 20px;
+}
+
+.forecast-output .metric-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.forecast-output .dashboard-grid {
+  grid-template-columns: 1fr;
+}
+
+.forecast-configuration fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+
+.form-section h3 {
+  font-size: 10px;
+  color: var(--accent);
+  font-weight: 650;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.field select,
+.field input {
+  width: 100%;
+  min-height: 38px;
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.checkbox-field input {
+  accent-color: var(--accent);
+}
+
+.model-configuration {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.model-configuration .form-grid:empty {
+  display: none;
+}
+
+.advanced-settings {
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--sidebar);
+}
+
+.advanced-settings summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.advanced-settings[open] summary {
+  margin-bottom: 16px;
+}
+
+.execute-button {
+  width: 100%;
+  border: 0;
+  min-height: 44px;
+  white-space: normal;
+}
+
+.forecast-results .metric-value {
+  font-size: 29px;
+}
+
+.forecast-results .selected-dataset-header > svg {
+  color: var(--success);
+}
+
+.job-progress-panel {
+  margin-bottom: 20px;
+}
+
+.job-progress-panel .resource-detail {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1200px) {
+  .forecast-layout {
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+
+  .forecast-configuration .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1000px) {
+  .forecast-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .forecast-configuration .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .forecast-configuration .form-grid,
+  .forecast-output .metric-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Anomaly Intelligence */
+
+.anomaly-results {
+  min-width: 0;
+}
+
+.anomaly-results > .panel {
+  margin-bottom: 20px;
+}
+
+.anomaly-results .metric-value {
+  font-size: 29px;
+}
+
+.anomaly-results .selected-dataset-header > svg {
+  color: var(--accent);
+}
+
+.ensemble-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.analysis-notice {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.severity-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  text-transform: capitalize;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.full-export-button {
+  margin-top: 18px;
+}
+
+.anomaly-results .control-row input,
+.anomaly-results .control-row select {
+  min-height: 36px;
+}
+
+.anomaly-results .control-row label {
+  flex: 1;
+  min-width: 110px;
+}
+
+.anomaly-results .preview-table td {
+  vertical-align: middle;
+}
+
+.anomaly-results .preview-table td:nth-child(5) {
+  white-space: normal;
+  min-width: 160px;
+}
