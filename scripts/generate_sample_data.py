@@ -72,7 +72,7 @@ def generate_energy_dataset() -> pd.DataFrame:
                 ),
                 3,
             ),
-            "is_weekend": timestamps.dayofweek >= 5,
+            "is_weekend": timestamps.day_of_week >= 5,
             "is_anomaly": is_anomaly,
         }
     )

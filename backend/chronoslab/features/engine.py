@@ -83,17 +83,17 @@ class FeatureEngineer:
 
             if self.config.calendar_features:
                 features["calendar_hour"] = index.hour
-                features["calendar_weekday"] = index.dayofweek
+                features["calendar_weekday"] = index.day_of_week
                 features["calendar_month"] = index.month
                 features["calendar_day"] = index.day
                 features["calendar_quarter"] = index.quarter
-                features["calendar_dayofyear"] = index.dayofyear
-                features["calendar_weekend"] = (index.dayofweek >= 5).astype(int)
+                features["calendar_dayofyear"] = index.day_of_year
+                features["calendar_weekend"] = (index.day_of_week >= 5).astype(int)
 
             if self.config.cyclical_encoding:
                 cycles = {
                     "hour": (index.hour, 24),
-                    "weekday": (index.dayofweek, 7),
+                    "weekday": (index.day_of_week, 7),
                     "month": (index.month - 1, 12),
                 }
 
