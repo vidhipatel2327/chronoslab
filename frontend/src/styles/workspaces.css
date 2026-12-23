@@ -924,3 +924,115 @@ input[type="text"] {
 .forecast-configuration .analysis-notice {
   margin: 15px 0;
 }
+
+/* Scenario Simulator */
+
+.scenario-results {
+  min-width: 0;
+}
+
+.scenario-results > .panel {
+  margin-bottom: 20px;
+}
+
+.scenario-results .table-scroll {
+  max-height: 440px;
+  overflow: auto;
+  margin: 16px 0;
+}
+
+.scenario-results .data-table th {
+  white-space: nowrap;
+}
+
+.scenario-results .analysis-notice {
+  margin-top: 18px;
+}
+
+.scenario-results .detail-grid dd {
+  overflow-wrap: anywhere;
+}
+
+.scenario-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.scenario-config-card {
+  padding: 14px;
+  background: #0d1420;
+  border: 1px solid #223044;
+  border-radius: 9px;
+}
+
+.scenario-config-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.scenario-config-heading .secondary-button {
+  padding: 7px;
+}
+
+.scenario-config-card .field {
+  margin-bottom: 12px;
+}
+
+.scenario-config-card .resource-detail {
+  margin-bottom: 0;
+}
+
+.scenario-mode-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.scenario-mode-selector button {
+  justify-content: center;
+}
+
+.scenario-mode-selector button.active {
+  color: #38bdf8;
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.scenario-results .metric-value {
+  font-size: 28px;
+  overflow-wrap: anywhere;
+}
+
+.scenario-results .selected-dataset-header > svg {
+  color: #a78bfa;
+}
+
+.scenario-results .metric-description {
+  overflow-wrap: anywhere;
+}
+
+.scenario-results .field {
+  margin-bottom: 16px;
+}
+
+.scenario-mode-selector .secondary-button {
+  min-width: 0;
+  font-size: 12px;
+}
+
+.scenario-editor > .secondary-button {
+  width: 100%;
+  justify-content: center;
+}
+
+.scenario-config-card .form-grid {
+  align-items: start;
+}
+
+.scenario-results .data-table td {
+  font-variant-numeric: tabular-nums;
+}

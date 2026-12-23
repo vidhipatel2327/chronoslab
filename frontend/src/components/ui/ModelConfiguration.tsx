@@ -8,7 +8,7 @@ import { MODEL_FAMILIES, modelLabel } from '../../utils/models'
 interface NumericFieldProps {
   label: string
   value: number
-  min: number
+  min?: number
   max?: number
   step?: number
   onChange: (value: number) => void

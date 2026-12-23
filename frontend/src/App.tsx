@@ -16,6 +16,8 @@ import { BacktestingLab } from './features/backtesting/BacktestingLab'
 
 import { ExplainableAI } from './features/explainability/ExplainableAI'
 
+import { ScenarioSimulator } from './features/scenarios/ScenarioSimulator'
+
 import './App.css'
 import './styles/workspaces.css'
 
@@ -68,7 +70,7 @@ export default function App() {
               <Route path="/anomalies" element={<AnomalyIntelligence />} />
               <Route path="/backtesting" element={<BacktestingLab />} />
               <Route path="/explainability" element={<ExplainableAI />} />
-              <Route path="/scenarios" element={<PendingWorkspace title="Scenario Simulator" />} />
+              <Route path="/scenarios" element={<ScenarioSimulator />} />
               <Route path="/experiments" element={<PendingWorkspace title="Experiment History" />} />
               <Route path="/registry" element={<PendingWorkspace title="Model Registry" />} />
               <Route path="*" element={<PendingWorkspace title="Workspace not found" />} />
