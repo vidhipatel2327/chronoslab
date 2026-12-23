@@ -18,7 +18,10 @@ from chronoslab.api.config import (
 from chronoslab.api.routes import (
     analytics,
     datasets,
+    experiments,
+    explainability,
     jobs,
+    registry,
     samples,
     system,
 )
@@ -139,6 +142,21 @@ def create_app() -> FastAPI:
 
     app.include_router(
         jobs.router,
+        prefix=API_PREFIX,
+    )
+
+    app.include_router(
+        explainability.router,
+        prefix=API_PREFIX,
+    )
+
+    app.include_router(
+        experiments.router,
+        prefix=API_PREFIX,
+    )
+
+    app.include_router(
+        registry.router,
         prefix=API_PREFIX,
     )
 
