@@ -10,6 +10,7 @@ import {
 import { Link } from 'react-router-dom'
 
 import { DatasetLibrary } from './DatasetLibrary'
+import { DatasetUploadGuide } from './DatasetUploadGuide'
 import { DataPreview } from './DataPreview'
 import { ProfilePanel } from './ProfilePanel'
 import { DatasetCharts } from './DatasetCharts'
@@ -98,6 +99,8 @@ export function DataExplorer() {
           </Link>
         ) : null}
       </div>
+
+      <DatasetUploadGuide />
 
       <div className="explorer-layout">
         <DatasetLibrary />

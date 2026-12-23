@@ -22,6 +22,9 @@ import { ExperimentHistory } from './features/experiments/ExperimentHistory'
 
 import { ModelRegistry } from './features/registry/ModelRegistry'
 
+import { HelpCenter } from './features/help/HelpCenter'
+
+import './styles/help.css'
 import './App.css'
 import './styles/workspaces.css'
 
@@ -79,6 +82,8 @@ export default function App() {
               <Route path="/registry" element={<ModelRegistry />} />
               <Route path="*" element={<PendingWorkspace title="Workspace not found" />} />
             </Routes>
+
+            <HelpCenter />
           </main>
         </div>
       </BrowserRouter>

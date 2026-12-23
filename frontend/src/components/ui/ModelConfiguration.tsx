@@ -1,3 +1,4 @@
+import { FieldHelp } from '../../features/help/FieldHelp'
 import type {
   ModelFamily,
   ModelSelection,
@@ -23,6 +24,7 @@ export function NumericField({
   onChange,
 }: NumericFieldProps) {
   return (
+    <div className="help-field-wrapper">
     <label className="field">
       <span>{label}</span>
       <input
@@ -37,6 +39,8 @@ export function NumericField({
         }
       />
     </label>
+    <FieldHelp term={label} />
+    </div>
   )
 }
 

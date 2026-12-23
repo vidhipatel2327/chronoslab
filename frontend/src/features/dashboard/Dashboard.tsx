@@ -12,6 +12,7 @@ import {
   AlertCircle,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { WelcomeGuide } from '../help/WelcomeGuide'
 import type { LucideIcon } from 'lucide-react'
 
 import {
@@ -129,6 +130,8 @@ export function Dashboard() {
           to enable live monitoring.
         </div>
       )}
+
+      <WelcomeGuide />
 
       <section className="metric-grid">
         <MetricCard
