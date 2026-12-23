@@ -32,7 +32,13 @@ class LSTMNetwork(nn.Module):
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        output, _ = self.recurrent(x)
+        if x.device.type == "cpu":
+            # Use the native recurrent implementation for CPU compatibility.
+            with torch.backends.mkldnn.flags(enabled=False):
+                output, _ = self.recurrent(x)
+        else:
+            output, _ = self.recurrent(x)
+
         return self.head(output[:, -1, :]).squeeze(-1)
 
 
