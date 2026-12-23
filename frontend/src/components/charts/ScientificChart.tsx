@@ -17,7 +17,7 @@ export function ScientificChart({
   return (
     <Suspense
       fallback={
-        <div className="empty-state" style={{ height }}>
+        <div className="empty-state" role="status" style={{ height }}>
           Loading scientific visualization…
         </div>
       }

@@ -1,6 +1,9 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { Construction } from 'lucide-react'
+import { ErrorBoundary } from './components/feedback/ErrorBoundary'
+import { ConnectionNotice } from './components/feedback/ConnectionNotice'
+import { NotFound } from './components/feedback/NotFound'
+import { PageTitle } from './components/layout/PageTitle'
 
 import { Sidebar } from './components/layout/Sidebar'
 import { Header } from './components/layout/Header'
@@ -27,6 +30,7 @@ import { HelpCenter } from './features/help/HelpCenter'
 import './styles/help.css'
 import './App.css'
 import './styles/workspaces.css'
+import './styles/reliability.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -37,38 +41,18 @@ const queryClient = new QueryClient({
   },
 })
 
-function PendingWorkspace({ title }: { title: string }) {
-  return (
-    <div className="workspace">
-      <div className="page-heading">
-        <div>
-          <div className="eyebrow">CHRONOSLAB / WORKSPACE</div>
-          <h1>{title}</h1>
-          <p>Analytical workspace</p>
-        </div>
-      </div>
-
-      <article className="panel pending-workspace">
-        <Construction size={36} />
-        <h2>Workspace under development</h2>
-        <p>
-          This interface will be connected to the existing
-          Python analytical engine in the next development stages.
-        </p>
-      </article>
-    </div>
-  )
-}
-
 export default function App() {
   return (
+    <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
+        <PageTitle />
         <div className="app-shell">
           <Sidebar />
 
           <main className="main-shell">
             <Header />
+            <ConnectionNotice />
 
             <Routes>
               <Route path="/" element={<Dashboard />} />
@@ -80,7 +64,7 @@ export default function App() {
               <Route path="/scenarios" element={<ScenarioSimulator />} />
               <Route path="/experiments" element={<ExperimentHistory />} />
               <Route path="/registry" element={<ModelRegistry />} />
-              <Route path="*" element={<PendingWorkspace title="Workspace not found" />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
 
             <HelpCenter />
@@ -88,5 +72,6 @@ export default function App() {
         </div>
       </BrowserRouter>
     </QueryClientProvider>
+    </ErrorBoundary>
   )
 }

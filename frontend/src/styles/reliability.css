@@ -1,0 +1,134 @@
+/* Application reliability and recovery */
+
+.recovery-screen {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--background);
+}
+
+.recovery-panel {
+  width: min(100%, 680px);
+  margin: 30px auto;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.recovery-panel > svg {
+  color: var(--accent);
+}
+
+.recovery-panel h1 {
+  font-size: clamp(23px, 4vw, 32px);
+  color: var(--text-primary);
+}
+
+.recovery-panel p {
+  max-width: 520px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.recovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.connection-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  margin: 18px 24px 0;
+  background: #2a2118;
+  border: 1px solid #73532b;
+  border-radius: 9px;
+  color: #fbbf24;
+}
+
+.connection-notice > svg {
+  flex-shrink: 0;
+}
+
+.connection-notice > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.connection-notice p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 8px;
+}
+
+.connection-notice details {
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.connection-notice summary {
+  cursor: pointer;
+}
+
+.connection-notice pre {
+  padding: 12px;
+  margin: 10px 0;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+
+.connection-notice button {
+  flex-shrink: 0;
+}
+
+.recovery-panel button,
+.recovery-panel a,
+.connection-notice button {
+  min-height: 40px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+summary:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.error-banner {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .connection-notice {
+    flex-wrap: wrap;
+    margin: 12px;
+    padding: 14px;
+  }
+
+  .recovery-panel {
+    padding: 22px;
+  }
+
+  .recovery-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+}

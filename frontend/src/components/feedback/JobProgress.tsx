@@ -28,7 +28,7 @@ export function JobProgress({
       <div className="panel-heading">
         <div>
           <h2>{job.name}</h2>
-          <p>{job.message}</p>
+          <p role="status">{job.message}</p>
         </div>
 
         <Icon
