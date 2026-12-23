@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useResultScroll } from '../../hooks/useResultScroll'
 import type { FormEvent } from 'react'
 
 import {
@@ -59,6 +61,12 @@ export function AnomalyIntelligence() {
   const [error, setError] = useState('')
 
   const job = useJob<AnomalyResponse>(jobId)
+
+  const outputRef = useResultScroll(
+    job.data?.status === 'completed'
+      ? job.data.id
+      : null,
+  )
 
   const active = submitting || Boolean(
     jobId &&
@@ -212,6 +220,19 @@ export function AnomalyIntelligence() {
 
             <SlidersHorizontal size={20} />
           </div>
+
+          {!workspace.datasetId && (
+            <div className="batch2-note">
+              <strong>Start with a dataset</strong>
+              <p>
+                Upload your own historical data or
+                choose a demonstration dataset.
+              </p>
+              <Link to="/datasets">
+                Open Data Explorer
+              </Link>
+            </div>
+          )}
 
           <form onSubmit={(event) => void submit(event)}>
             <fieldset disabled={active}>
@@ -387,7 +408,11 @@ export function AnomalyIntelligence() {
           </form>
         </article>
 
-        <section className="forecast-output">
+        <section
+          className="forecast-output"
+          ref={outputRef}
+          aria-label="Analysis results"
+        >
           {job.data && (
             <JobProgress job={job.data} />
           )}

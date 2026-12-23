@@ -1,17 +1,14 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import {
-  UploadCloud,
   Database,
   FileSpreadsheet,
   Trash2,
   Download,
-  LoaderCircle,
   CheckCircle2,
 } from 'lucide-react'
 
 import {
   useDatasets,
-  useUploadDataset,
   useImportSample,
   useDeleteDataset,
 } from '../../hooks/useDatasets'
@@ -20,12 +17,9 @@ import { getErrorMessage } from '../../api/client'
 import { useWorkspace } from '../../stores/workspace'
 
 export function DatasetLibrary() {
-  const inputRef = useRef<HTMLInputElement>(null)
-  const [dragging, setDragging] = useState(false)
   const [error, setError] = useState('')
 
   const datasets = useDatasets()
-  const upload = useUploadDataset()
   const importSample = useImportSample()
   const remove = useDeleteDataset()
 
@@ -33,22 +27,8 @@ export function DatasetLibrary() {
   const selectDataset = useWorkspace((state) => state.selectDataset)
 
   const busy =
-    upload.isPending ||
     importSample.isPending ||
     remove.isPending
-
-  async function uploadFile(file: File) {
-    if (busy) return
-
-    setError('')
-
-    try {
-      const dataset = await upload.mutateAsync(file)
-      selectDataset(dataset.id)
-    } catch (error) {
-      setError(getErrorMessage(error))
-    }
-  }
 
   async function loadSample() {
     setError('')
@@ -100,53 +80,6 @@ export function DatasetLibrary() {
         </div>
         <Database size={20} />
       </div>
-
-      <input
-        ref={inputRef}
-        type="file"
-        accept=".csv,.tsv,.xlsx,.json,.parquet"
-        hidden
-        onChange={(event) => {
-          const file = event.target.files?.[0]
-
-          if (file) void uploadFile(file)
-
-          event.target.value = ''
-        }}
-      />
-
-      <button
-        type="button"
-        disabled={busy}
-        className={`upload-zone ${dragging ? 'dragging' : ''}`}
-        onClick={() => inputRef.current?.click()}
-        onDragOver={(event) => {
-          event.preventDefault()
-          setDragging(true)
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(event) => {
-          event.preventDefault()
-          setDragging(false)
-
-          const file = event.dataTransfer.files[0]
-
-          if (file) void uploadFile(file)
-        }}
-      >
-        {upload.isPending
-          ? <LoaderCircle className="spinner" size={30} />
-          : <UploadCloud size={30} />}
-
-        <strong>
-          {upload.isPending
-            ? 'Uploading dataset…'
-            : 'Drop a dataset here'}
-        </strong>
-
-        <span>or click to browse</span>
-        <small>CSV · TSV · XLSX · JSON · Parquet</small>
-      </button>
 
       <button
         className="secondary-button sample-button"

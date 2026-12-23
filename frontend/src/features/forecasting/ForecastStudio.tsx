@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useResultScroll } from '../../hooks/useResultScroll'
 import type { FormEvent } from 'react'
 
 import {
@@ -67,6 +69,12 @@ export function ForecastStudio() {
 
   const job = useJob<ForecastResponse>(jobId)
 
+  const outputRef = useResultScroll(
+    job.data?.status === 'completed'
+      ? job.data.id
+      : null,
+  )
+
   const active = submitting || Boolean(
     jobId &&
     !job.isError &&
@@ -92,6 +100,30 @@ export function ForecastStudio() {
   const selectedDataset = datasets.data?.find(
     (item) => item.id === workspace.datasetId,
   )
+
+  const availableRows = Math.min(
+    selectedDataset?.rows ?? 0,
+    1440,
+  )
+
+  const inferred =
+    profile.data?.timestamp?.inferred_frequency
+
+  const suggestedPeriod =
+    frequency === inferred && frequency === 'h'
+      ? 24
+      : frequency === inferred && frequency === 'D'
+        ? 7
+        : null
+
+  const suggestedHorizon =
+    suggestedPeriod === null
+      ? null
+      : Math.min(
+          suggestedPeriod === 7 ? 14 : 24,
+          Math.floor(availableRows / 5),
+          availableRows - 30,
+        )
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -176,6 +208,19 @@ export function ForecastStudio() {
             </div>
             <SlidersHorizontal size={20} />
           </div>
+
+          {!workspace.datasetId && (
+            <div className="batch2-note">
+              <strong>Start with a dataset</strong>
+              <p>
+                Upload your own historical data or
+                choose a demonstration dataset.
+              </p>
+              <Link to="/datasets">
+                Open Data Explorer
+              </Link>
+            </div>
+          )}
 
           <form onSubmit={(event) => void submit(event)}>
             <fieldset disabled={active}>
@@ -284,6 +329,54 @@ export function ForecastStudio() {
 
               <div className="form-section">
                 <h3>03 / Forecast settings</h3>
+
+                {suggestedPeriod !== null &&
+                  suggestedHorizon !== null &&
+                  suggestedHorizon > 0 &&
+                  availableRows >= suggestedPeriod * 3 && (
+                    <div className="batch2-note">
+                      <div className="eyebrow">
+                        INTELLIGENT CONFIGURATION
+                      </div>
+
+                      <h3>Recommended starting settings</h3>
+
+                      <p>
+                        Based on your detected
+                        {' '}{frequency === 'h' ? 'hourly' : 'daily'}
+                        {' '}dataset frequency.
+                      </p>
+
+                      <dl className="detail-grid">
+                        <dt>History observations</dt>
+                        <dd>{availableRows}</dd>
+
+                        <dt>Forecast horizon</dt>
+                        <dd>{suggestedHorizon}</dd>
+
+                        <dt>Seasonal period</dt>
+                        <dd>{suggestedPeriod}</dd>
+                      </dl>
+
+                      <p>
+                        These are starting assumptions,
+                        not measured seasonal patterns.
+                        Use Backtesting Lab to evaluate them.
+                      </p>
+
+                      <button
+                        type="button"
+                        className="secondary-button"
+                        onClick={() => {
+                          workspace.setHistoryLimit(availableRows)
+                          setHorizon(suggestedHorizon)
+                          setSeasonalPeriod(suggestedPeriod)
+                        }}
+                      >
+                        Apply recommended settings
+                      </button>
+                    </div>
+                  )}
 
                 <div className="form-grid">
                   <NumericField
@@ -405,7 +498,11 @@ export function ForecastStudio() {
           </form>
         </article>
 
-        <section className="forecast-output">
+        <section
+          className="forecast-output"
+          ref={outputRef}
+          aria-label="Analysis results"
+        >
           {job.data && <JobProgress job={job.data} />}
 
           {job.isError && (

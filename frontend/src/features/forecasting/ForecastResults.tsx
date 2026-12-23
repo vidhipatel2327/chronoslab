@@ -6,6 +6,7 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 
+import { Link } from 'react-router-dom'
 import type { Data } from 'plotly.js'
 import type { ForecastResponse } from '../../types/forecasting'
 
@@ -185,6 +186,63 @@ export function ForecastResults({
 
   return (
     <div className="forecast-results">
+      <article className="panel batch2-note">
+        <div className="eyebrow">RESULT INTERPRETATION</div>
+        <h2>Understand your results</h2>
+
+        <p>
+          {result.mode === 'holdout'
+            ? 'This experiment predicts a reserved historical window so predictions can be compared with known values.'
+            : 'These predictions extend beyond the selected historical data. Future accuracy is not yet known.'}
+        </p>
+
+        {metrics?.mae != null &&
+          Number.isFinite(metrics.mae) && (
+            <p>
+              On average, predictions differed from actual
+              observations by {format(metrics.mae)}
+              {' '}target units.
+            </p>
+          )}
+
+        {metrics?.rmse != null &&
+          Number.isFinite(metrics.rmse) && (
+            <p>
+              RMSE is {format(metrics.rmse)}.
+              This metric gives greater weight to larger
+              prediction errors.
+            </p>
+          )}
+
+        {metrics?.smape != null &&
+          Number.isFinite(metrics.smape) && (
+            <p>
+              SMAPE is {format(metrics.smape)}%.
+              This describes relative prediction error.
+              Lower values generally indicate closer
+              agreement with actual observations.
+            </p>
+          )}
+
+        {metrics?.mase != null &&
+          Number.isFinite(metrics.mase) && (
+            <p>
+              MASE is {format(metrics.mase)}.
+              Values below one indicate lower absolute
+              error than the training-series naive
+              scaling benchmark.
+            </p>
+          )}
+
+        <p>
+          Historical accuracy does not guarantee future
+          performance.
+        </p>
+
+        <Link to="/backtesting">
+          Compare forecasting models in Backtesting Lab
+        </Link>
+      </article>
       <div className="selected-dataset-header">
         <CheckCircle2 size={22} />
         <div>

@@ -231,6 +231,34 @@ export function AnomalyResults({
 
   return (
     <div className="anomaly-results">
+      <article className="panel batch2-note">
+        <div className="eyebrow">RESULT INTERPRETATION</div>
+        <h2>Understand your results</h2>
+
+        <p>
+          The selected detection algorithm flagged
+          {' '}{detection.anomaly_count} of
+          {' '}{detection.evaluated_observations}
+          {' '}evaluated observations
+          ({detection.anomaly_percentage.toFixed(3)}%).
+        </p>
+
+        <p>
+          {detection.anomaly_count === 0
+            ? 'No observations met the selected anomaly detection criteria. This does not guarantee that the dataset contains no unusual events.'
+            : 'Review the flagged timestamps and severity scores to investigate unusual behavior.'}
+        </p>
+
+        <p>
+          {result.imputed_observations} missing observations
+          were filled during preprocessing.
+        </p>
+
+        <p>
+          Detected anomalies are candidates for investigation,
+          not confirmed faults or data errors.
+        </p>
+      </article>
       <div className="selected-dataset-header">
         <Activity size={22} />
 

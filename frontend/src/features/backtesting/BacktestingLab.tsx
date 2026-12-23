@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useResultScroll } from '../../hooks/useResultScroll'
 import type { FormEvent } from 'react'
 
 import {
@@ -86,6 +88,12 @@ export function BacktestingLab() {
 
   const job = useJob<BacktestResponse>(jobId)
 
+  const outputRef = useResultScroll(
+    job.data?.status === 'completed'
+      ? job.data.id
+      : null,
+  )
+
   const active = submitting || Boolean(
     jobId &&
     !job.isError &&
@@ -123,6 +131,77 @@ export function BacktestingLab() {
     observations,
     config,
   )
+
+  const availableRows = selectedDataset?.rows ?? 0
+  const recommendedHistory = Math.min(availableRows, 1440)
+
+  const normalizedFrequency = frequency.trim().toLowerCase()
+
+  const suggestedSeasonality =
+    normalizedFrequency === 'h' || normalizedFrequency === '1h'
+      ? 24
+      : normalizedFrequency === 'd' || normalizedFrequency === '1d'
+        ? 7
+        : /^(w|1w)(-|$)/.test(normalizedFrequency)
+          ? 52
+          : ['ms', 'me', 'm'].includes(normalizedFrequency)
+            ? 12
+            : 1
+
+  const recommendedTraining = Math.max(
+    30,
+    Math.floor(recommendedHistory * 0.66),
+  )
+
+  const recommendedHorizon = Math.max(
+    1,
+    Math.min(
+      suggestedSeasonality * 2,
+      Math.floor(
+        (recommendedHistory - recommendedTraining) / 5,
+      ),
+      168,
+    ),
+  )
+
+  const recommendedSeasonality = Math.max(
+    1,
+    Math.min(
+      suggestedSeasonality,
+      Math.floor(recommendedTraining / 2),
+    ),
+  )
+
+  const canRecommend = recommendedHistory >= 31
+
+  function applyRecommendedSettings() {
+    if (!canRecommend) return
+
+    setHistoryLimit(recommendedHistory)
+
+    setConfig((previous) => ({
+      ...previous,
+      initial_train_size: recommendedTraining,
+      horizon: recommendedHorizon,
+      step_size: recommendedHorizon,
+      max_folds: Math.min(
+        5,
+        Math.floor(
+          (recommendedHistory - recommendedTraining)
+          / recommendedHorizon,
+        ),
+      ),
+      seasonal_period: recommendedSeasonality,
+      gap: 0,
+    }))
+
+    setError('')
+  }
+
+  const requiredObservations =
+    config.initial_train_size +
+    config.horizon +
+    config.gap
 
   function update<K extends keyof BacktestConfig>(
     key: K,
@@ -200,7 +279,9 @@ export function BacktestingLab() {
 
     if (estimatedFolds < 1) {
       setError(
-        'Insufficient observations for the selected validation plan.',
+        `No valid validation window is available. ${
+          observations
+        } observations are available. Review the training size, horizon and gap, or apply recommended settings.`,
       )
       return
     }
@@ -292,6 +373,19 @@ export function BacktestingLab() {
 
             <SlidersHorizontal size={20} />
           </div>
+
+          {!workspace.datasetId && (
+            <div className="batch2-note">
+              <strong>Start with a dataset</strong>
+              <p>
+                Upload your own historical data or
+                choose a demonstration dataset.
+              </p>
+              <Link to="/datasets">
+                Open Data Explorer
+              </Link>
+            </div>
+          )}
 
           <form onSubmit={(event) => void submit(event)}>
             <fieldset disabled={active}>
@@ -415,6 +509,77 @@ export function BacktestingLab() {
 
               <div className="form-section">
                 <h3>02 / Validation strategy</h3>
+
+                {selectedDataset && (
+                  <div className="batch2-note">
+                    <div className="eyebrow">
+                      INTELLIGENT CONFIGURATION
+                    </div>
+
+                    <strong>Recommended starting settings</strong>
+
+                    <p>
+                      Your dataset contains{' '}
+                      {availableRows.toLocaleString()} observations.
+                      The current analysis requests{' '}
+                      {historyLimit.toLocaleString()} observations.
+                    </p>
+
+                    {canRecommend ? (
+                      <>
+                        <dl className="detail-grid">
+                          <dt>History observations</dt>
+                          <dd>{recommendedHistory}</dd>
+
+                          <dt>Initial training size</dt>
+                          <dd>{recommendedTraining}</dd>
+
+                          <dt>Forecast horizon</dt>
+                          <dd>{recommendedHorizon}</dd>
+
+                          <dt>Seasonal period</dt>
+                          <dd>{recommendedSeasonality}</dd>
+                        </dl>
+
+                        <p>
+                          These are starting assumptions based on
+                          dataset size and frequency, not measured
+                          seasonal patterns or guaranteed optimal
+                          model settings.
+                        </p>
+
+                        <button
+                          type="button"
+                          className="primary-button recommended-settings-button"
+                          onClick={applyRecommendedSettings}
+                        >
+                          Apply recommended settings
+                        </button>
+                      </>
+                    ) : (
+                      <p>
+                        At least 31 observations are needed for
+                        a basic validation window. Individual
+                        models may require additional history.
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {selectedDataset &&
+                  Number.isFinite(requiredObservations) &&
+                  requiredObservations > observations && (
+                    <div className="warning-banner" role="status">
+                      This configuration requires at least{' '}
+                      {requiredObservations.toLocaleString()}{' '}
+                      observations, but only{' '}
+                      {observations.toLocaleString()} are
+                      estimated to be available. Reduce the
+                      training size, horizon or evaluation gap,
+                      increase available history, or apply the
+                      recommended settings.
+                    </div>
+                  )}
 
                 <label className="field">
                   <span>Window strategy</span>
@@ -552,7 +717,11 @@ export function BacktestingLab() {
           </form>
         </article>
 
-        <section className="forecast-output">
+        <section
+          className="forecast-output"
+          ref={outputRef}
+          aria-label="Analysis results"
+        >
           <ValidationTimeline
             config={config}
             observations={observations}

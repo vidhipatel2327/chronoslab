@@ -63,6 +63,8 @@ export function Sidebar() {
               <NavLink
                 key={path}
                 to={path}
+                aria-label={name}
+                title={name}
                 end={path === '/'}
                 className={({ isActive }) =>
                   `nav-link ${isActive ? 'active' : ''}`

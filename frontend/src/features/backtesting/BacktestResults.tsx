@@ -262,6 +262,35 @@ export function BacktestResults({
 
   return (
     <div className="backtest-results">
+      <article className="panel batch2-note">
+        <div className="eyebrow">RESULT INTERPRETATION</div>
+        <h2>Understand your results</h2>
+
+        <p>
+          {best
+            ? `${best.model} achieved the best reported ranking with a pooled RMSE of ${formatMetric(best.rmse)} across ${best.folds} validation folds.`
+            : 'No ranked model is available for this comparison.'}
+        </p>
+
+        <p>
+          {result.successful_models} model(s) completed
+          successfully, and{' '}
+          {Object.keys(result.failed_models).length} failed.
+          Lower RMSE indicates smaller prediction errors
+          across comparable evaluation observations.
+        </p>
+
+        <p>
+          Review individual validation folds, failed models
+          and baseline performance before selecting a
+          forecasting algorithm.
+        </p>
+
+        <p>
+          Historical rankings do not guarantee future
+          forecasting performance.
+        </p>
+      </article>
       <section className="metric-grid">
         {[
           {
