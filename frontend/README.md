@@ -1,75 +1,70 @@
-# React + TypeScript + Vite
+# ChronosLab Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The interactive presentation layer of the ChronosLab predictive
+analytics workstation.
 
-Currently, two official plugins are available:
+## Technology
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React and TypeScript
+- Vite
+- React Router
+- TanStack Query
+- Zustand
+- Axios
+- Plotly
+- jsPDF and jsPDF-AutoTable
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Install dependencies:
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm ci
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Start the development server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev
 ```
+
+The Python backend must be running on port 8000.
+
+## Quality Assurance
+
+```bash
+npm run test
+npm run lint
+npm run build
+```
+
+Browser integration testing:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+Production preview:
+
+```bash
+npm run preview
+```
+
+## Architecture
+
+- `src/api`: Typed API communication
+- `src/components`: Shared interface and visualization components
+- `src/features`: Analytical workspaces
+- `src/hooks`: Data retrieval and background job polling
+- `src/stores`: Shared workspace state
+- `src/styles`: Design system and responsive styles
+- `src/types`: API and application data contracts
+- `src/utils`: Analytical formatting and export utilities
+- `e2e`: Browser integration and performance tests
+
+The application uses route-based lazy loading and on-demand
+scientific visualization and PDF generation libraries.
+
+See the [main project README](../README.md) for complete installation,
+architecture, analytical capabilities, and usage instructions.
