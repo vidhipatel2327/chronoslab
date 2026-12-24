@@ -21,6 +21,21 @@ for (const [route, title] of workspaces) {
     )
 
     await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: title === 'Overview'
+          ? 'Intelligence overview'
+          : title,
+        exact: true,
+      }),
+    ).toBeVisible()
+
+    await expect(
+      page.locator('.workspace-loading'),
+    ).toHaveCount(0)
+
+
+    await expect(
       page.getByRole('navigation', {
         name: 'Main navigation',
       }),

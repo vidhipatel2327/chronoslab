@@ -1,5 +1,11 @@
 import { defineConfig } from '@playwright/test'
 
+const production = process.env.CHRONOSLAB_E2E_PRODUCTION === '1'
+
+const baseURL = production
+  ? 'http://127.0.0.1:4173'
+  : 'http://127.0.0.1:5173'
+
 export default defineConfig({
   testDir: './e2e',
 
@@ -10,7 +16,7 @@ export default defineConfig({
   reporter: 'list',
 
   use: {
-    baseURL: 'http://127.0.0.1:5173',
+    baseURL,
     browserName: 'chromium',
     headless: true,
     screenshot: 'only-on-failure',
@@ -18,9 +24,9 @@ export default defineConfig({
   },
 
   webServer: {
-    command: 'npm run dev',
-    url: 'http://127.0.0.1:5173',
-    reuseExistingServer: true,
+    command: production ? 'npm run preview' : 'npm run dev',
+    url: baseURL,
+    reuseExistingServer: !production,
     timeout: 60000,
   },
 })
